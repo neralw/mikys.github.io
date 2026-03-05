@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>neralw // Architecture & Dev</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="loader">
+        <div class="loader-content">
+            <div class="logo-loader">NERALW<span>.</span></div>
+            <div class="progress-bar"><div class="progress-fill"></div></div>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <div class="background-effects">
+            <canvas id="particle-canvas"></canvas>
+            <div class="grid-overlay"></div>
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+        </div>
+
+        <nav>
+            <div class="logo">NERALW<span>.</span>dev</div>
+            <div class="nav-links">
+                <a href="#home">DOMŮ</a>
+                <a href="#stats">STATS</a>
+                <a href="#projects">PROJEKTY</a>
+                <a href="#contact">KONTAKT</a>
+            </div>
+            <button class="lang-btn" onclick="toggleLanguage()">CZ / EN</button>
+        </nav>
+
+        <header id="home">
+            <div class="hero-container">
+                <div class="status-pill">● System Live</div>
+                <h1>Crafting <span>Digital</span> Reality</h1>
+                
+                <div class="terminal-container">
+                    <div class="terminal-header">
+                        <div class="terminal-dots">
+                            <span class="dot-red"></span>
+                            <span class="dot-yellow"></span>
+                            <span class="dot-green"></span>
+                        </div>
+                        <div class="terminal-title">live_compiler.lua</div>
+                    </div>
+                    <div class="terminal-body">
+                        <pre><code id="typewriter"></code><span class="cursor"></span></pre>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section id="stats" class="section-container">
+            <h2 class="section-title">DEVELOPER STATS</h2>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-label">LUA (FiveM Expert)</div>
+                    <div class="bar-bg"><div class="bar-fill" style="width: 95%;"></div></div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">JS / HTML / CSS (NUI Design)</div>
+                    <div class="bar-bg"><div class="bar-fill" style="width: 85%;"></div></div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">SQL (Database)</div>
+                    <div class="bar-bg"><div class="bar-fill" style="width: 35%;"></div></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="section-container">
+            <h2 class="section-title">VYBRANÉ PROJEKTY</h2>
+            <div class="grid">
+                <div class="card" id="card-fivem" onclick="toggleDetail('fivem')">
+                    <div class="card-tag">LUA</div>
+                    <h3>FiveM Frameworks</h3>
+                    <p>High-performance systémy pro ESX/QB Core.</p>
+                    <div class="card-detail" id="detail-fivem">
+                        <hr>
+                        <ul>
+                            <li>Adv. Banking (NUI/React)</li>
+                            <li>OxLib Optimized Scripts</li>
+                            <li>Custom Framework Addons</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card" id="card-web" onclick="toggleDetail('web')">
+                    <div class="card-tag">JS / CSS</div>
+                    <h3>Modern Interfaces</h3>
+                    <p>Pokročilé NUI rozhraní a webové aplikace.</p>
+                    <div class="card-detail" id="detail-web">
+                        <hr>
+                        <ul>
+                            <li>Gaming Portals</li>
+                            <li>Admin Dashboards</li>
+                            <li>Clean Landing Pages</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="game-zone" class="game-overlay" style="display: none;">
+            <div class="game-window glass-terminal">
+                <div class="game-header apple-header">
+                    <div class="terminal-dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div>
+                    <div class="terminal-title">neralw@hacker_node:~</div>
+                    <button class="quit-btn" onclick="toggleSecretGame()">[QUIT]</button>
+                </div>
+                <div class="game-screen" id="game-screen">
+                    <div id="game-output"></div>
+                    <div class="game-input-line">
+                        <span class="prompt">guest@neralw:~$</span>
+                        <input type="text" id="game-input" autofocus autocomplete="off" spellcheck="false">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section-container">
+            <h2 class="section-title">KONTAKT</h2>
+            <div class="contact-wrapper">
+                <div class="contact-card">
+                    <small>DISCORD</small>
+                    <span class="highlight">1mikys1</span>
+                </div>
+                <a href="https://github.com/neralw" target="_blank" class="contact-card github-link">
+                    <small>GITHUB</small>
+                    <span class="highlight">neralw</span>
+                </a>
+            </div>
+        </section>
+
+        <footer>
+            <div class="footer-content">
+                <p>© 2026 NERALW DEV // Engineering Excellence</p>
+                <span id="ultra-secret" onclick="toggleSecretGame()">#</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

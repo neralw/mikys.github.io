@@ -1,0 +1,108 @@
+:root {
+    --bg: #02040a;
+    --accent: #00f2ff;
+    --accent-dim: rgba(0, 242, 255, 0.1);
+    --border: rgba(255, 255, 255, 0.05);
+    --error: #ff5f56;
+    --success: #27c93f;
+}
+
+html { scroll-behavior: smooth; }
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+body { background: var(--bg); color: white; overflow-x: hidden; }
+
+/* Pozadí */
+.background-effects { position: fixed; inset: 0; z-index: -1; background: radial-gradient(circle at 50% 50%, #0a0f1d 0%, #02040a 100%); }
+#particle-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.4; }
+.grid-overlay { position: absolute; inset: 0; background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px); background-size: 60px 60px; mask-image: radial-gradient(circle, black, transparent 80%); }
+
+.orb { position: absolute; width: 800px; height: 800px; border-radius: 50%; filter: blur(150px); opacity: 0.1; pointer-events: none; }
+.orb-1 { top: -300px; left: -200px; background: var(--accent); }
+.orb-2 { bottom: -300px; right: -200px; background: #5821ff; }
+
+/* Loader */
+#loader { position: fixed; inset: 0; background: #000; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: 0.8s; }
+.logo-loader { font-size: 2.5rem; font-weight: 900; letter-spacing: -2px; }
+.logo-loader span { color: var(--accent); }
+.progress-bar { width: 180px; height: 1px; background: var(--border); margin-top: 20px; overflow: hidden; }
+.progress-fill { width: 0%; height: 100%; background: var(--accent); transition: 1.5s ease-in-out; }
+
+/* Navigace */
+nav { position: fixed; top: 0; width: 100%; padding: 25px 8%; display: flex; justify-content: space-between; align-items: center; z-index: 1000; background: rgba(2, 4, 10, 0.7); backdrop-filter: blur(25px); border-bottom: 1px solid var(--border); }
+.logo { font-weight: 800; font-size: 1.3rem; letter-spacing: -1px; }
+.logo span { color: var(--accent); }
+.nav-links a { color: #666; text-decoration: none; margin: 0 15px; font-weight: 700; font-size: 0.75rem; letter-spacing: 1px; transition: 0.3s; }
+.nav-links a:hover { color: var(--accent); }
+.lang-btn { border: 1px solid var(--accent); background: transparent; color: var(--accent); padding: 8px 16px; border-radius: 8px; font-weight: 800; cursor: pointer; transition: 0.3s; }
+
+/* Hero a Terminál */
+header { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding-top: 80px; }
+.hero-container { text-align: center; max-width: 850px; padding: 0 20px; }
+h1 { font-size: clamp(2.5rem, 12vw, 6rem); font-weight: 800; letter-spacing: -4px; margin-bottom: 50px; line-height: 0.9; }
+h1 span { color: var(--accent); text-shadow: 0 0 30px var(--accent-dim); }
+
+.terminal-container { background: #05070a; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; text-align: left; box-shadow: 0 40px 100px rgba(0,0,0,0.6); }
+.terminal-header { background: #0c111a; padding: 14px 20px; display: flex; align-items: center; border-bottom: 1px solid var(--border); }
+.terminal-dots { display: flex; gap: 12px; margin-right: 15px; }
+.terminal-dots span { width: 12px; height: 12px; border-radius: 50%; }
+.dot-red { background: #ff5f56; } .dot-yellow { background: #ffbd2e; } .dot-green { background: #27c93f; }
+.terminal-title { margin: 0 auto; font-size: 0.8rem; color: #4a5568; font-weight: 600; padding-right: 50px; }
+.terminal-body { padding: 30px; font-family: 'Fira Code', monospace; min-height: 240px; font-size: 0.95rem; color: #a0aec0; line-height: 1.7; }
+.cursor { border-left: 10px solid var(--accent); animation: blink 1s infinite; margin-left: 5px; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Sekce */
+.section-container { padding: 140px 8%; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.section-title { font-size: 3rem; font-weight: 800; margin-bottom: 70px; letter-spacing: -2px; }
+
+/* Stats */
+.stats-grid { width: 100%; max-width: 650px; gap: 25px; display: flex; flex-direction: column; }
+.stat-box { text-align: left; }
+.stat-label { font-size: 0.7rem; font-weight: 900; color: #444; margin-bottom: 10px; letter-spacing: 2px; }
+.bar-bg { width: 100%; height: 4px; background: #111; border-radius: 10px; overflow: hidden; }
+.bar-fill { height: 100%; background: var(--accent); transition: 1.5s ease-out; box-shadow: 0 0 20px var(--accent); }
+
+/* Projekty */
+.grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; width: 100%; }
+.card { background: rgba(255,255,255,0.01); border: 1px solid var(--border); padding: 50px 35px; border-radius: 30px; cursor: pointer; transition: 0.5s; flex: 1; min-width: 320px; max-width: 500px; text-align: left; }
+.card:hover { border-color: var(--accent); background: rgba(0, 242, 255, 0.02); transform: translateY(-10px); }
+.card-detail { max-height: 0; opacity: 0; overflow: hidden; transition: 0.5s ease; }
+.card.expanded .card-detail { max-height: 500px; opacity: 1; margin-top: 30px; }
+.card-tag { display: inline-block; font-size: 0.6rem; font-weight: 900; color: var(--accent); border: 1px solid var(--accent); padding: 4px 12px; border-radius: 6px; margin-bottom: 25px; }
+
+/* MINIHRY REDESIGN (Glassmorphism) */
+.game-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 5000; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(15px); }
+.glass-terminal { 
+    width: 95%; max-width: 850px; height: 600px; 
+    background: rgba(2, 4, 10, 0.85); 
+    border: 1px solid var(--accent); 
+    border-radius: 15px; 
+    display: flex; flex-direction: column; 
+    box-shadow: 0 0 50px rgba(0, 242, 255, 0.2); 
+    overflow: hidden;
+}
+.apple-header { 
+    background: rgba(12, 17, 26, 0.9); 
+    padding: 12px 20px; display: flex; align-items: center; 
+    border-bottom: 1px solid rgba(255,255,255,0.1); 
+}
+.quit-btn { background: none; border: none; color: var(--error); font-weight: 900; cursor: pointer; font-size: 0.8rem; margin-left: auto; }
+.game-screen { flex: 1; padding: 30px; overflow-y: auto; font-family: 'Fira Code', monospace; color: var(--success); font-size: 0.9rem; text-align: left; }
+.game-input-line { display: flex; align-items: center; margin-top: 10px; }
+.prompt { color: var(--accent); font-weight: bold; margin-right: 12px; white-space: nowrap; }
+#game-input { 
+    background: none; border: none; color: #fff; width: 100%; outline: none; 
+    font-family: 'Fira Code', monospace; font-size: 1rem; 
+}
+
+/* Kontakt */
+.contact-wrapper { display: flex; flex-direction: row; justify-content: center; gap: 25px; width: 100%; flex-wrap: wrap; }
+.contact-card { background: rgba(255,255,255,0.01); border: 1px solid var(--border); padding: 50px; border-radius: 30px; min-width: 320px; display: flex; flex-direction: column; align-items: center; text-decoration: none !important; color: white !important; transition: 0.4s; }
+.contact-card:hover { border-color: var(--accent); transform: scale(1.03); background: var(--accent-dim); }
+.contact-card .highlight { font-size: 2rem; font-weight: 800; color: var(--accent) !important; margin-top: 15px; }
+
+footer { padding: 100px 20px; border-top: 1px solid var(--border); text-align: center; }
+#ultra-secret { cursor: pointer; opacity: 0.1; font-size: 14px; display: inline-block; margin-top: 10px; }
+
+.flash-red { animation: flash-red-anim 0.2s ease; }
+@keyframes flash-red-anim { 0%, 100% { background: transparent; } 50% { background: rgba(255,95,86,0.3); } }
